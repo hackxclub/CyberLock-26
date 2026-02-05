@@ -16,18 +16,22 @@ She recovered a single MD5 hash and remembers that her password was a combinatio
 ## How to Solve the Question
 
 ### Step 1: Information Gathering
+
 Analyze the provided text files and social media persona to extract key variables:
-* **Pet Name:** Poppy
-* **Birth Year:** 1985
-* **Special Character Hint:** The README mentioned "sandwiching" data between symbols.
+
+- **Pet Name:** Poppy
+- **Birth Year:** 1985
+- **Special Character Hint:** The README mentioned "sandwiching" data between symbols.
 
 ### Step 2: Pattern Hypothesis
+
 Based on the "sandwich" hint, we assume special characters are at the start and end of the string.
+
 **Possible permutations:**
-* `#Poppy1985#`
-* `#1985Poppy#`
-* `!Poppy1985!`
-* `*1985Poppy*`
+- `#Poppy1985#`
+- `#1985Poppy#`
+- `!Poppy1985!`
+- `*1985Poppy*`
 
 ### Step 3: Cryptographic Verification
 Using a tool like **Hashcat**, **John the Ripper**, or a Python script, test the hypothesized strings against the target hash.
@@ -43,3 +47,4 @@ guess = "!1985Poppy!"
 
 if hashlib.md5(guess.encode()).hexdigest() == target_hash:
     print(f"Match found! The password is: {guess}")
+```

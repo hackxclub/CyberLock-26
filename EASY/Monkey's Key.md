@@ -14,5 +14,6 @@ Can you peel back the layers?
 ---
 
 ### Hints
-* **Hint 1:** The library has its own order. Even a monkey knows that 'A' is not always at index 0.
-* **Hint 2:** If you can't run the code, try looking at the "Ook" patterns.
+
+- **Hint 1:** The library has its own order. Even a monkey knows that 'A' is not always at index 0.
+- **Hint 2:** If you can't run the code, try looking at the "Ook" patterns.

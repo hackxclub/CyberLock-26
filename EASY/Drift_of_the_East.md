@@ -13,5 +13,6 @@ Can you realign the coordinates?
 ---
 
 ### Hints
-* **Hint 1:** Take a look at your own hardware. Sometimes the answer is right under your fingers.
-* **Hint 2:** Every character has a 'neighbor' to its west.
+
+- **Hint 1:** Take a look at your own hardware. Sometimes the answer is right under your fingers.
+- **Hint 2:** Every character has a 'neighbor' to its west.

@@ -44,22 +44,26 @@ Find the hacker's hideout location and submit the flag.
 ## 💡 Hints (Use sparingly!)
 
 <details>
-<summary>Hint 1 (Free)</summary>
+<summary>🟢 Hint 1 (Free)</summary>
+
 You can't Google a MAC address. You need a specialized database.
 </details>
 
 <details>
-<summary>Hint 2 (-50 points)</summary>
+<summary>🟡 Hint 2 (-50 points)</summary>
+
 Wardriving databases store user-submitted Wi-Fi locations. One of the biggest ones has been around since 2001.
 </details>
 
 <details>
-<summary>Hint 3 (-100 points)</summary>
+<summary>🟠 Hint 3 (-100 points)</summary>
+
 Look for BSSIDs that geographically cluster together. Not all of these are stationary access points.
 </details>
 
 <details>
-<summary>Hint 4 (-150 points)</summary>
+<summary>🔴 Hint 4 (-150 points)</summary>
+
 Once you have coordinates, you need "boots on the ground" vision. What would you see if you were standing there?
 </details>
 
@@ -111,12 +115,14 @@ WHY AI CAN'T SOLVE THIS:
 ## 🚫 Anti-Cheat Measures
 
 This challenge is designed to require:
+
 1. **External database access** (not indexed by search engines)
 2. **Account creation** on a third-party service
 3. **Visual confirmation** via satellite/street imagery
 4. **Spatial reasoning** to triangulate multiple data points
 
 Automated solvers will fail because:
+
 - MAC addresses are arbitrary identifiers with no searchable context
 - The answer requires observing physical-world details
 - No API or scraping shortcut exists for the visual confirmation step

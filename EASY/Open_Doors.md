@@ -1,10 +1,12 @@
 # Challenge Summary
 
-* **Binary name:** `lost_key.exe`
-* **Goal:** Recover the hidden flag
-* **Flag format:** `CTF{*****}`
-* **Category:** Reverse Engineering
-* **Difficulty:** Medium
+| Field | Value |
+|-------|-------|
+| **Binary name** | `lost_key.exe` |
+| **Goal** | Recover the hidden flag |
+| **Flag format** | `CTF{*****}` |
+| **Category** | Reverse Engineering |
+| **Difficulty** | Medium |
 
 ---
 
@@ -14,10 +16,12 @@ You are given a compiled binary that claims to have lost the key required to dec
 However, the binary offers no direct hints about the key, and brute-forcing appears impractical. The challenge requires reverse engineering the program logic to uncover how the key is constructed and how the decryption works.
 
 ## Initial Reconnaissance
+
 The candidate executes the binary and observes the following behavior:
-* The program prints an encrypted hex string.
-* It prompts the user to enter a key.
-* Regardless of input, the program attempts to decrypt the message.
+
+- The program prints an encrypted hex string.
+- It prompts the user to enter a key.
+- Regardless of input, the program attempts to decrypt the message.
 
 This suggests that the real logic may be hidden internally rather than relying purely on user input.
 
@@ -25,22 +29,24 @@ This suggests that the real logic may be hidden internally rather than relying p
 The candidate loads the binary into **Ghidra** for static analysis. During function inspection, several non-descriptive functions (e.g., `FUN0010230`) are identified. One of these functions returns a string that is later used during the decryption routine.
 
 ## Step 2: Identifying Key Construction
+
 Further analysis reveals that the key is not stored directly as a string. Instead, it is constructed dynamically using multiple helper functions:
 
-* **Individual characters are generated using:**
-    * Arithmetic operations
-    * Bitwise XOR
-    * Loops and offsets
-* The key is assembled in parts across different functions and concatenated later.
+- **Individual characters are generated using:**
+  - Arithmetic operations
+  - Bitwise XOR
+  - Loops and offsets
+- The key is assembled in parts across different functions and concatenated later.
 
-By analyzing these functions, the candidate reconstructs the key as:  
-`locked_up`
+By analyzing these functions, the candidate reconstructs the key as: `locked_up`
 
 ## Step 3: Understanding the Encryption Logic
+
 The encrypted flag is stored as a hex string in the binary. The decryption process follows these steps:
-1.  Convert each pair of hex characters into a byte.
-2.  **XOR** each byte with a repeating key.
-3.  Append the result to the output string.
+
+1. Convert each pair of hex characters into a byte.
+2. **XOR** each byte with a repeating key.
+3. Append the result to the output string.
 
 This confirms that the encryption used is a **repeating-key XOR cipher**.
 
@@ -53,20 +59,24 @@ Using the recovered key (`locked_up`) and applying XOR decryption to the hex str
 ---
 
 ## Explanation of the Vulnerability
+
 The binary file relies on **security through obscurity**:
-* The key is hidden through obfuscation rather than removed.
-* No real validation prevents extraction of the key through reverse engineering.
-* XOR encryption provides no security once the key is known.
+
+- The key is hidden through obfuscation rather than removed.
+- No real validation prevents extraction of the key through reverse engineering.
+- XOR encryption provides no security once the key is known.
 
 ## Skills Tested
-* Static binary analysis
-* Reverse engineering with Ghidra
-* XOR encryption/decryption
-* Recognizing obfuscation techniques
-* Understanding compiled C++ logic
+
+- Static binary analysis
+- Reverse engineering with Ghidra
+- XOR encryption/decryption
+- Recognizing obfuscation techniques
+- Understanding compiled C++ logic
 
 ## Key Learning Points
-* **Obfuscation does not equal security:** Hiding logic is not the same as securing it.
-* **XOR Weakness:** XOR encryption is weak when the key is reused.
-* **Visibility:** Reverse engineering can reveal hidden secrets even when source code is unavailable.
-* **Persistence:** Splitting sensitive values across functions only slows, but does not stop, analysis.
+
+- **Obfuscation does not equal security:** Hiding logic is not the same as securing it.
+- **XOR Weakness:** XOR encryption is weak when the key is reused.
+- **Visibility:** Reverse engineering can reveal hidden secrets even when source code is unavailable.
+- **Persistence:** Splitting sensitive values across functions only slows, but does not stop, analysis.
