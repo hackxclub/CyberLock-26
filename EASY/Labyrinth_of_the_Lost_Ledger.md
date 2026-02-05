@@ -1,4 +1,4 @@
-📂 Labyrinth of the Lost Ledger
+```📂 Labyrinth of the Lost Ledger
 Category: Scripting / OSINT Difficulty: Medium
 
 🚩 Challenge Overview
@@ -60,7 +60,7 @@ The archive uses a standard alphabetical naming logic (A-Z, then AA, AB...). Don
 If your search returns too many results, remember the first name is exactly "Chrissa". Use word-matching flags like grep -w to narrow it down.
 
 Pro-Tip: If you are on Windows and don't have a terminal, you can write a short Python script using os.walk() to find the file for you.
-
+```
 Beware of Fake Flags
 
 🏁 Flag Format
